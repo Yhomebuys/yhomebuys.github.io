@@ -18,11 +18,10 @@
 }
 // 국가별 장표: 이름 단추, 이전과 다음, 옆으로 밀기
 {
-  const d = document.getElementById('deck');
-  if (d) {
+  for (const d of document.querySelectorAll('.deck')) {
     const box = d.querySelector('.slides'), tabs = [...d.querySelectorAll('[data-i]')], mv = [...d.querySelectorAll('[data-d]')];
     let at = 0;
-    const mark = i => { at = i; tabs.forEach((t, j) => j === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')); document.getElementById('deckno').textContent = `${i + 1} / ${tabs.length}`; mv[0].disabled = i === 0; mv[1].disabled = i === tabs.length - 1; };
+    const mark = i => { at = i; tabs.forEach((t, j) => j === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')); d.querySelector('[aria-live]').textContent = `${i + 1} / ${tabs.length}`; mv[0].disabled = i === 0; mv[1].disabled = i === tabs.length - 1; };
     const go = i => box.scrollTo({ left: i * box.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
     tabs.forEach((t, i) => t.onclick = () => go(i)); mv.forEach(b => b.onclick = () => go(Math.max(0, Math.min(tabs.length - 1, at + +b.dataset.d))));
     box.addEventListener('scroll', () => { if (box.clientWidth) { const i = Math.round(box.scrollLeft / box.clientWidth); if (i !== at) mark(i); } }, { passive: true });
